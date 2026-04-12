@@ -3,253 +3,469 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramakoti Reddy - AI PM Portfolio</title>
+    <title>Ramakoti Reddy — Product Manager</title>
+    <meta name="description" content="Product Manager with 6+ years in fintech & B2B SaaS. Ex-IDFC First Bank, Zoho, Amazon. MBA – IIM Trichy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <h1>Ramakoti Reddy</h1>
-                <p class="tagline">AI Product Manager | Tech Enthusiast</p>
+
+<!-- ── STICKY NAV ─────────────────────────────────────────── -->
+<nav class="topnav" id="topnav">
+    <div class="tn-inner">
+        <a class="tn-logo" href="#hero">RR</a>
+        <ul class="tn-links">
+            <li><a href="#experience" class="tn-link">EXPERIENCE</a></li>
+            <li><a href="#projects"   class="tn-link">PROJECTS</a></li>
+            <li><a href="#education"  class="tn-link">EDUCATION</a></li>
+            <li><a href="#skills"     class="tn-link">SKILLS</a></li>
+        </ul>
+        <button class="tn-contact-btn" id="open-contact">
+            <i class="fas fa-paper-plane"></i> Contact
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <button class="tn-contact-btn mobile-contact" id="open-contact-mobile">Contact</button>
+    </div>
+</nav>
+
+<!-- ── SCROLL SIDEBAR ─────────────────────────────────────── -->
+<div class="scroll-sidebar">
+    <div class="scroll-line-track">
+        <div class="scroll-line-fill" id="scroll-fill"></div>
+    </div>
+    <span class="scroll-label">SCROLL TO EXPLORE</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero" class="hero-section">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">Ramakoti<br>Reddy</h1>
+            <div class="hero-typewriter-wrap">
+                <span class="hero-iam">I am a </span>
+                <span class="typewriter" id="typewriter"></span><span class="cursor-blink">|</span>
             </div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
-                <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
-                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            </ul>
+            <p class="hero-bio">
+                Product Manager with <strong>6 years</strong> of experience turning complex, high-stakes product problems into scalable business outcomes. Engineering-rooted, strategy-forward.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-purple">View Projects</a>
+                <button class="btn-outline-white" id="open-contact-hero">Contact Me</button>
+            </div>
+            <div class="hero-socials">
+                <a href="https://www.linkedin.com/in/ramakotip/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/ramky1107" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:ramky1107@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Home Section -->
-        <section id="home" class="section active">
-            <div class="container">
-                <div class="hero">
-                    <div class="hero-content">
-                        <h2 class="hero-title">Welcome to My Portfolio</h2>
-                        <p class="hero-subtitle">Exploring AI-driven product management and innovation</p>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/ramakotip/" target="_blank" class="social-btn linkedin">
-                                <i class="fab fa-linkedin"></i> LinkedIn
-                            </a>
-                            <a href="https://github.com/ramky1107" target="_blank" class="social-btn github">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                        </div>
-                    </div>
-                    <div class="hero-image">
-                        <div class="avatar-placeholder">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                    </div>
+        <div class="hero-avatar-col">
+            <div class="avatar-glow-wrap">
+                <div class="avatar-circle">
+                    <span>RR</span>
                 </div>
-
-                <!-- Quick Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>5+</h3>
-                        <p>Years Experience</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>10+</h3>
-                        <p>Projects Completed</p>
-                    </div>
-                    <div class="stat-card">
-                        <h3>AI/ML</h3>
-                        <p>Specialization</p>
-                    </div>
+                <div class="orbit orbit-1"></div>
+                <div class="orbit orbit-2"></div>
+            </div>
+            <!-- Stat pills -->
+            <div class="stat-pills">
+                <div class="stat-pill">
+                    <span class="sp-val">₹10K Cr</span>
+                    <span class="sp-lab">Loan Book</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="sp-val">40%</span>
+                    <span class="sp-lab">Retention ↑</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="sp-val">₹8 Cr</span>
+                    <span class="sp-lab">New Revenue</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="sp-val">6 Yrs</span>
+                    <span class="sp-lab">Experience</span>
                 </div>
             </div>
-        </section>
-
-        <!-- Resume Section -->
-        <section id="resume" class="section">
-            <div class="container">
-                <h2 class="section-title">Resume</h2>
-                <div class="resume-container">
-                    <div class="resume-tabs">
-                        <button class="tab-btn active" data-tab="summary">Summary</button>
-                        <button class="tab-btn" data-tab="experience">Experience</button>
-                        <button class="tab-btn" data-tab="skills">Skills</button>
-                        <button class="tab-btn" data-tab="education">Education</button>
-                    </div>
-
-                    <!-- Summary Tab -->
-                    <div id="summary" class="tab-content active">
-                        <div class="resume-item">
-                            <h3>Professional Summary</h3>
-                            <p>Innovative Product Manager with deep expertise in AI and emerging technologies. Passionate about building products that solve real-world problems using cutting-edge AI solutions. Strong track record of leading cross-functional teams and delivering impactful products.</p>
-                        </div>
-                    </div>
-
-                    <!-- Experience Tab -->
-                    <div id="experience" class="tab-content">
-                        <div class="resume-item">
-                            <div class="resume-header">
-                                <h3>Senior Product Manager - AI Solutions</h3>
-                                <p class="company">Tech Company XYZ</p>
-                                <span class="date">2022 - Present</span>
-                            </div>
-                            <ul class="resume-list">
-                                <li>Led AI product strategy and roadmap</li>
-                                <li>Managed cross-functional teams of 10+ members</li>
-                                <li>Increased product adoption by 40%</li>
-                                <li>Implemented ML-based features improving user engagement</li>
-                            </ul>
-                        </div>
-                        <div class="resume-item">
-                            <div class="resume-header">
-                                <h3>Product Manager</h3>
-                                <p class="company">Innovation Labs</p>
-                                <span class="date">2020 - 2022</span>
-                            </div>
-                            <ul class="resume-list">
-                                <li>Developed product vision and strategy</li>
-                                <li>Collaborated with data science team on AI features</li>
-                                <li>Improved product metrics by 35%</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Skills Tab -->
-                    <div id="skills" class="tab-content">
-                        <div class="skills-grid">
-                            <div class="skill-item">
-                                <h4>Product Management</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 90%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <h4>AI/ML Strategy</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Data Analysis</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 80%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Leadership</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 88%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Strategic Planning</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 82%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <h4>Stakeholder Management</h4>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" style="width: 86%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Education Tab -->
-                    <div id="education" class="tab-content">
-                        <div class="resume-item">
-                            <div class="resume-header">
-                                <h3>Master's Degree in Management</h3>
-                                <p class="company">Prestigious University</p>
-                                <span class="date">Graduated: 2019</span>
-                            </div>
-                            <p>Focus: Product Strategy & Data Analytics</p>
-                        </div>
-                        <div class="resume-item">
-                            <div class="resume-header">
-                                <h3>Bachelor's Degree in Computer Science</h3>
-                                <p class="company">University</p>
-                                <span class="date">Graduated: 2017</span>
-                            </div>
-                            <p>Focus: Software Engineering & Analytics</p>
-                        </div>
-                    </div>
-
-                    <div class="resume-download">
-                        <a href="#" class="btn btn-primary">
-                            <i class="fas fa-download"></i> Download Full Resume (PDF)
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="container">
-                <h2 class="section-title">GitHub Projects</h2>
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="ai">AI/ML</button>
-                    <button class="filter-btn" data-filter="web">Web</button>
-                    <button class="filter-btn" data-filter="data">Data</button>
-                </div>
-                <div class="projects-grid" id="projects-grid">
-                    <!-- Projects loaded dynamically -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="container">
-                <h2 class="section-title">Get in Touch</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <h3>Let's Connect</h3>
-                        <p>I'm always interested in hearing about new opportunities and collaborations in AI and product management.</p>
-                        <div class="contact-links">
-                            <a href="https://www.linkedin.com/in/ramakotip/" target="_blank" class="contact-link">
-                                <i class="fab fa-linkedin"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a href="https://github.com/ramky1107" target="_blank" class="contact-link">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="mailto:your-email@example.com" class="contact-link">
-                                <i class="fas fa-envelope"></i>
-                                <span>Email</span>
-                            </a>
-                        </div>
-                    </div>
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Your Message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Ramakoti Reddy. All rights reserved.</p>
         </div>
-    </footer>
+    </div>
+    <!-- scroll hint -->
+    <a href="#experience" class="scroll-hint-arrow">
+        <i class="fas fa-chevron-down"></i>
+    </a>
+</section>
 
-    <script src="script.js"></script>
+<!-- ═══════════════════════════════════════════════════════════
+     EXPERIENCE
+════════════════════════════════════════════════════════════ -->
+<section id="experience" class="section">
+    <div class="section-container">
+        <p class="section-eyebrow">WHERE I'VE WORKED</p>
+        <h2 class="section-heading">Professional Experience</h2>
+
+        <div class="timeline">
+            <!-- Item 1 -->
+            <div class="tl-item reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-header">
+                        <div class="tl-logo tl-logo-idfc"><i class="fas fa-building-columns"></i></div>
+                        <div>
+                            <h3 class="tl-role">Product Manager — SME &amp; Car Loans</h3>
+                            <p class="tl-company">IDFC First Bank · Mumbai</p>
+                            <span class="tl-period">Dec 2022 – Present</span>
+                        </div>
+                    </div>
+                    <ul class="tl-bullets">
+                        <li><strong>Product Vision &amp; Strategy:</strong> Owned end-to-end roadmap for SME and Car loan journeys on a B2B SaaS platform processing <strong>5,000+ applications/month</strong>.</li>
+                        <li><strong>Retention &amp; Book Growth:</strong> Designed a behavioral risk model to auto-approve low-risk renewals — lifted retention by <strong>40%</strong> and grew loan book <strong>₹6,000 Cr → ₹10,000 Cr</strong>.</li>
+                        <li><strong>Digitization:</strong> Integrated CBS APIs cutting TAT from 2 days to <strong>6 hours</strong>, raising user activation by <strong>25%</strong>, enabling ₹800 Cr monthly disbursals.</li>
+                        <li><strong>E-Sign &amp; E-Stamp:</strong> Migrated 5,000 contracts/month from physical to digital — agreement TAT down from 2 days to <strong>30 minutes</strong>.</li>
+                        <li><strong>KYC Automation:</strong> E-KYC / C-KYC per RBI guidelines; KYC TAT cut from 30 → <strong>5 minutes</strong> for 10,000 customers/month.</li>
+                        <li><strong>Revenue Optimization:</strong> Pre-EMI integration for 4,000 cases/month → <strong>₹6 Cr incremental revenue/year</strong>. Motor insurance cross-sell → <strong>₹2 Cr/year</strong>.</li>
+                    </ul>
+                    <div class="tl-tags">
+                        <span>Fintech</span><span>B2B SaaS</span><span>Lending</span><span>KYC</span><span>OKRs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="tl-item reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-header">
+                        <div class="tl-logo tl-logo-zoho"><i class="fas fa-cloud"></i></div>
+                        <div>
+                            <h3 class="tl-role">Product &amp; Platform Lead (Member Technical Staff)</h3>
+                            <p class="tl-company">Zoho Corporation · Chennai</p>
+                            <span class="tl-period">Sep 2017 – Jun 2019</span>
+                        </div>
+                    </div>
+                    <ul class="tl-bullets">
+                        <li><strong>Platform Strategy:</strong> Core sharing &amp; permissions module of Zoho Creator — supporting <strong>7M+ customers</strong> across enterprise accounts.</li>
+                        <li><strong>Market Expansion:</strong> Auto-translation for customer-facing forms → product penetration up <strong>10%</strong> in non-English markets.</li>
+                        <li><strong>Architecture:</strong> Cache-based sharing redesign — CPU load down <strong>30%</strong>, scaled to <strong>50K+ daily active users</strong>.</li>
+                    </ul>
+                    <div class="tl-tags">
+                        <span>B2B SaaS</span><span>Platform</span><span>Multi-tenant</span><span>Architecture</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="tl-item reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-header">
+                        <div class="tl-logo tl-logo-amazon"><i class="fab fa-amazon"></i></div>
+                        <div>
+                            <h3 class="tl-role">Software Development Engineer (Intern)</h3>
+                            <p class="tl-company">Amazon · Chennai</p>
+                            <span class="tl-period">Feb 2017 – Aug 2017</span>
+                        </div>
+                    </div>
+                    <ul class="tl-bullets">
+                        <li>Analyzed server usage patterns for cost optimization — reduced infrastructure costs by <strong>20%</strong> while maintaining SLAs.</li>
+                    </ul>
+                    <div class="tl-tags">
+                        <span>Cloud</span><span>Cost Optimization</span><span>Infrastructure</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROJECTS
+════════════════════════════════════════════════════════════ -->
+<section id="projects" class="section section-alt">
+    <div class="section-container">
+        <p class="section-eyebrow">WHAT I'VE BUILT</p>
+        <h2 class="section-heading">Personal Projects</h2>
+
+        <!-- Project Row 1 -->
+        <div class="project-row reveal">
+            <div class="proj-info">
+                <span class="proj-number">01</span>
+                <h3 class="proj-title">Stock Sentiment Analyser</h3>
+                <p class="proj-desc">Live dashboard combining technical indicators (RSI, SMA), news NLP sentiment scoring, and price momentum signals. Features candlestick charts, AI chatbot integration via Gemini API, and a real-time stock screener.</p>
+                <div class="proj-stack">
+                    <span>Python</span><span>JavaScript</span><span>Gemini API</span><span>Pandas</span><span>Plotly</span>
+                </div>
+                <div class="proj-actions">
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-purple-sm">Demo</a>
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-outline-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="proj-visual">
+                <div class="proj-mockup proj-mockup-1">
+                    <div class="mock-bar">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="mock-content">
+                        <div class="mock-chart">
+                            <div class="mc-line"></div>
+                            <div class="mc-bars">
+                                <div style="height:30%"></div><div style="height:55%"></div>
+                                <div style="height:45%"></div><div style="height:70%"></div>
+                                <div style="height:60%"></div><div style="height:85%"></div>
+                                <div style="height:65%"></div><div style="height:90%"></div>
+                            </div>
+                        </div>
+                        <div class="mock-stat-row">
+                            <div class="mock-stat green">▲ 2.4%</div>
+                            <div class="mock-stat">RSI: 62</div>
+                            <div class="mock-stat purple">Bullish</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Row 2 -->
+        <div class="project-row project-row-reverse reveal">
+            <div class="proj-info">
+                <span class="proj-number">02</span>
+                <h3 class="proj-title">Options Analytics Dashboard</h3>
+                <p class="proj-desc">Indian market options pricing tool implementing Black-Scholes model. Real-time calculation of Greeks (Delta, Gamma, Theta, Vega), probability of ITM/ATM, and live 1-minute interval data from NSE.</p>
+                <div class="proj-stack">
+                    <span>Python</span><span>Black-Scholes</span><span>NSE API</span><span>JavaScript</span>
+                </div>
+                <div class="proj-actions">
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-purple-sm">Demo</a>
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-outline-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="proj-visual">
+                <div class="proj-mockup proj-mockup-2">
+                    <div class="mock-bar">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="mock-content">
+                        <div class="mock-greeks">
+                            <div class="greek-row"><span class="greek-label">Delta</span><div class="greek-bar"><div style="width:62%"></div></div><span class="greek-val">0.62</span></div>
+                            <div class="greek-row"><span class="greek-label">Gamma</span><div class="greek-bar"><div style="width:28%"></div></div><span class="greek-val">0.028</span></div>
+                            <div class="greek-row"><span class="greek-label">Theta</span><div class="greek-bar red"><div style="width:45%"></div></div><span class="greek-val">-12.4</span></div>
+                            <div class="greek-row"><span class="greek-label">Vega</span><div class="greek-bar"><div style="width:75%"></div></div><span class="greek-val">0.75</span></div>
+                        </div>
+                        <div class="mock-stat-row">
+                            <div class="mock-stat">IV: 18.3%</div>
+                            <div class="mock-stat green">P(ITM): 62%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Row 3 -->
+        <div class="project-row reveal">
+            <div class="proj-info">
+                <span class="proj-number">03</span>
+                <h3 class="proj-title">Loan Behavioral Risk Model</h3>
+                <p class="proj-desc">Conceptual PM framework — a behavioral risk model for auto-approving low-risk SME loan renewals. Uses cohort analysis, repayment history patterns, and credit utilization signals to stratify renewal risk.</p>
+                <div class="proj-stack">
+                    <span>Python</span><span>Pandas</span><span>SQL</span><span>Tableau</span>
+                </div>
+                <div class="proj-actions">
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-purple-sm">Demo</a>
+                    <a href="https://github.com/ramky1107" target="_blank" class="btn-outline-sm"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="proj-visual">
+                <div class="proj-mockup proj-mockup-3">
+                    <div class="mock-bar"><span></span><span></span><span></span></div>
+                    <div class="mock-content">
+                        <div class="mock-funnel">
+                            <div class="funnel-step" style="width:100%"><span>Applications</span><strong>5,000</strong></div>
+                            <div class="funnel-step" style="width:78%"><span>Risk Scored</span><strong>3,900</strong></div>
+                            <div class="funnel-step" style="width:55%"><span>Low Risk</span><strong>2,750</strong></div>
+                            <div class="funnel-step green-step" style="width:38%"><span>Auto-Approved</span><strong>1,900</strong></div>
+                        </div>
+                        <div class="mock-stat-row">
+                            <div class="mock-stat green">Retention ↑ 40%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EDUCATION
+════════════════════════════════════════════════════════════ -->
+<section id="education" class="section">
+    <div class="section-container">
+        <p class="section-eyebrow">ACADEMIC BACKGROUND</p>
+        <h2 class="section-heading">Education</h2>
+
+        <div class="edu-timeline">
+            <div class="edu-item reveal">
+                <div class="edu-dot"></div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="edu-body">
+                        <h3>Master of Business Administration</h3>
+                        <p class="edu-school">Indian Institute of Management – Tiruchirappalli</p>
+                        <span class="edu-year">2020 – 2022</span>
+                        <p class="edu-note">Focus: Strategy, Product Management, Analytics</p>
+                    </div>
+                </div>
+            </div>
+            <div class="edu-item reveal">
+                <div class="edu-dot"></div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="edu-body">
+                        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+                        <p class="edu-school">SASTRA University, Thanjavur</p>
+                        <span class="edu-year">2013 – 2017</span>
+                        <p class="edu-note">Foundation: Software Engineering, Algorithms, Data Structures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="cert-row reveal">
+            <div class="cert-card">
+                <i class="fas fa-certificate"></i>
+                <div>
+                    <strong>Machine Learning</strong>
+                    <span>Andrew Ng · Stanford University</span>
+                </div>
+            </div>
+            <div class="cert-card">
+                <i class="fas fa-certificate"></i>
+                <div>
+                    <strong>Neural Networks &amp; Deep Learning</strong>
+                    <span>Andrew Ng · DeepLearning.AI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SKILLS
+════════════════════════════════════════════════════════════ -->
+<section id="skills" class="section section-alt">
+    <div class="section-container">
+        <p class="section-eyebrow">WHAT I WORK WITH</p>
+        <h2 class="section-heading">Skills &amp; Tools</h2>
+
+        <div class="skills-sections">
+
+            <div class="skill-group reveal">
+                <h4 class="sg-label">Product Management</h4>
+                <div class="skill-icon-grid">
+                    <div class="si-item"><i class="fas fa-map"></i><span>Roadmapping</span></div>
+                    <div class="si-item"><i class="fas fa-bullseye"></i><span>OKRs</span></div>
+                    <div class="si-item"><i class="fas fa-rotate"></i><span>Agile/Scrum</span></div>
+                    <div class="si-item"><i class="fas fa-list-check"></i><span>Jira</span></div>
+                    <div class="si-item"><i class="fas fa-file-lines"></i><span>PRD Writing</span></div>
+                    <div class="si-item"><i class="fas fa-people-arrows"></i><span>Stakeholders</span></div>
+                    <div class="si-item"><i class="fas fa-route"></i><span>User Journey</span></div>
+                    <div class="si-item"><i class="fas fa-trophy"></i><span>Growth</span></div>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <h4 class="sg-label">Analytics &amp; Data</h4>
+                <div class="skill-icon-grid">
+                    <div class="si-item"><i class="fas fa-flask"></i><span>A/B Testing</span></div>
+                    <div class="si-item"><i class="fas fa-funnel-dollar"></i><span>Funnel Analytics</span></div>
+                    <div class="si-item"><i class="fas fa-database"></i><span>SQL</span></div>
+                    <div class="si-item"><i class="fas fa-chart-bar"></i><span>Tableau</span></div>
+                    <div class="si-item"><i class="fas fa-fire"></i><span>Firebase</span></div>
+                    <div class="si-item"><i class="fas fa-bell"></i><span>CleverTap</span></div>
+                    <div class="si-item"><i class="fas fa-users-viewfinder"></i><span>Cohort Analysis</span></div>
+                    <div class="si-item"><i class="fas fa-gauge-high"></i><span>KPI Design</span></div>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <h4 class="sg-label">Design &amp; Technical</h4>
+                <div class="skill-icon-grid">
+                    <div class="si-item"><i class="fab fa-figma"></i><span>Figma</span></div>
+                    <div class="si-item"><i class="fas fa-plug"></i><span>APIs</span></div>
+                    <div class="si-item"><i class="fab fa-python"></i><span>Python</span></div>
+                    <div class="si-item"><i class="fab fa-java"></i><span>Java</span></div>
+                    <div class="si-item"><i class="fas fa-sitemap"></i><span>System Design</span></div>
+                    <div class="si-item"><i class="fas fa-file-excel"></i><span>Excel</span></div>
+                    <div class="si-item"><i class="fas fa-network-wired"></i><span>Webhooks</span></div>
+                    <div class="si-item"><i class="fas fa-brain"></i><span>ML Basics</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT MODAL
+════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box" id="modal-box">
+        <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+        <h2 class="modal-title">Let's Connect</h2>
+        <p class="modal-sub">I'm always open to discussing new opportunities, product challenges, or a good fintech debate.</p>
+        <form class="modal-form" id="contact-form" novalidate>
+            <div class="mf-row">
+                <div class="mf-group">
+                    <label for="m-name">Name</label>
+                    <input type="text" id="m-name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="mf-group">
+                    <label for="m-email">Email</label>
+                    <input type="email" id="m-email" name="email" placeholder="your@email.com" required>
+                </div>
+            </div>
+            <div class="mf-group">
+                <label for="m-message">Message</label>
+                <textarea id="m-message" name="message" rows="4" placeholder="What's on your mind?" required></textarea>
+            </div>
+            <button type="submit" class="btn-purple modal-submit" id="modal-submit">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+        </form>
+        <div class="modal-links">
+            <a href="mailto:ramky1107@gmail.com"><i class="fas fa-envelope"></i> ramky1107@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ramakotip/" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/ramakotip</a>
+            <a href="tel:+918754682941"><i class="fas fa-phone"></i> +91 87546 82941</a>
+        </div>
+    </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span>© 2025 Ramakoti Reddy · Mumbai, India</span>
+        <div class="footer-socials">
+            <a href="https://www.linkedin.com/in/ramakotip/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/ramky1107" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:ramky1107@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
 </body>
 </html>

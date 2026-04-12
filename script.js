@@ -1,262 +1,170 @@
-document.addEventListener('DOMContentLoaded', function() {
-    initializeNavigation();
-    initializeResumeTabs();
-    initializeProjectsFilter();
-    loadGitHubProjects();
-    initializeFormHandling();
+/* =============================================================
+   Portfolio Script — Ramakoti Reddy (scroll-based SPA)
+============================================================= */
+
+/* ── TYPEWRITER ─────────────────────────────────────────── */
+const ROLES = [
+    'Product Manager',
+    'Fintech Specialist',
+    'B2B SaaS Builder',
+    'Strategy & Growth',
+    'Ex-Zoho · Ex-Amazon',
+];
+let roleIdx = 0, charIdx = 0, deleting = false;
+const typeEl = document.getElementById('typewriter');
+
+function runTypewriter() {
+    const current = ROLES[roleIdx];
+    if (!deleting) {
+        typeEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(runTypewriter, 1600);
+            return;
+        }
+    } else {
+        typeEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % ROLES.length;
+        }
+    }
+    setTimeout(runTypewriter, deleting ? 45 : 80);
+}
+runTypewriter();
+
+/* ── SCROLL PROGRESS LINE ───────────────────────────────── */
+const scrollFill = document.getElementById('scroll-fill');
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.min(100, (scrollTop / docH) * 100);
+    if (scrollFill) scrollFill.style.height = pct + '%';
+}, { passive: true });
+
+/* ── NAV SCROLL STYLE ───────────────────────────────────── */
+const topnav = document.getElementById('topnav');
+window.addEventListener('scroll', () => {
+    topnav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── ACTIVE NAV LINK ON SCROLL ──────────────────────────── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.tn-link');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(l => {
+                const href = l.getAttribute('href').replace('#', '');
+                l.classList.toggle('active', href === id);
+            });
+        }
+    });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+/* ── HAMBURGER ──────────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
 });
 
-// Navigation
-function initializeNavigation() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('.section');
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            
-            // Remove active class from all sections and links
-            sections.forEach(section => section.classList.remove('active'));
-            navLinks.forEach(navLink => navLink.classList.remove('active'));
-
-            // Add active class to current section and link
-            document.getElementById(sectionId).classList.add('active');
-            this.classList.add('active');
-
-            // Smooth scroll
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+// Close on link click
+mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
     });
+});
 
-    // Set home as active by default
-    document.getElementById('home').classList.add('active');
-    navLinks[0].classList.add('active');
-}
-
-// Resume Tabs
-function initializeResumeTabs() {
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-
-    tabButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const tabId = this.getAttribute('data-tab');
-
-            // Remove active class from all
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            tabContents.forEach(content => content.classList.remove('active'));
-
-            // Add active class to current
-            this.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
-        });
-    });
-
-    // Set first tab as active
-    if (tabButtons.length > 0) {
-        tabButtons[0].classList.add('active');
-        tabContents[0].classList.add('active');
-    }
-}
-
-// Load GitHub Projects
-function loadGitHubProjects() {
-    const projects = [
-        {
-            name: "AI-Powered Analytics Dashboard",
-            description: "Real-time analytics platform using machine learning for predictive insights",
-            url: "https://github.com/ramky1107/ai-analytics-dashboard",
-            language: "Python",
-            stars: 25,
-            category: "ai",
-            topics: ["AI", "Analytics", "Dashboard"]
-        },
-        {
-            name: "ML Model Optimization Framework",
-            description: "Framework for optimizing machine learning models for production deployment",
-            url: "https://github.com/ramky1107/ml-optimization",
-            language: "Python",
-            stars: 18,
-            category: "ai",
-            topics: ["ML", "Optimization", "Framework"]
-        },
-        {
-            name: "Data Processing Pipeline",
-            description: "Scalable data processing pipeline for large-scale ETL operations",
-            url: "https://github.com/ramky1107/data-pipeline",
-            language: "Python",
-            stars: 15,
-            category: "data",
-            topics: ["Data", "ETL", "Pipeline"]
-        },
-        {
-            name: "Interactive Web Dashboard",
-            description: "Modern web dashboard for data visualization and monitoring",
-            url: "https://github.com/ramky1107/web-dashboard",
-            language: "JavaScript",
-            stars: 22,
-            category: "web",
-            topics: ["Web", "Dashboard", "Frontend"]
-        },
-        {
-            name: "Product Analytics Library",
-            description: "Comprehensive library for product analytics and user behavior tracking",
-            url: "https://github.com/ramky1107/product-analytics",
-            language: "JavaScript",
-            stars: 19,
-            category: "web",
-            topics: ["Analytics", "Product", "Tracking"]
-        },
-        {
-            name: "AI PM Assistant",
-            description: "AI-powered assistant for product managers with market insights",
-            url: "https://github.com/ramky1107/ai-pm-assistant",
-            language: "Python",
-            stars: 28,
-            category: "ai",
-            topics: ["AI", "PM", "Assistant"]
-        }
-    ];
-
-    const projectsGrid = document.getElementById('projects-grid');
-    projectsGrid.innerHTML = '';
-
-    projects.forEach(project => {
-        const projectCard = createProjectCard(project);
-        projectsGrid.appendChild(projectCard);
-    });
-
-    initializeProjectsFilter();
-}
-
-function createProjectCard(project) {
-    const card = document.createElement('div');
-    card.className = 'project-card';
-    card.setAttribute('data-category', project.category);
-    
-    card.innerHTML = `
-        <span class="category">${project.category.toUpperCase()}</span>
-        <h3>${project.name}</h3>
-        <p>${project.description}</p>
-        <div class="project-meta">
-            <span class="language">
-                <i class="fas fa-code"></i> ${project.language}
-            </span>
-            <span class="stars">
-                <i class="fas fa-star"></i> ${project.stars}
-            </span>
-        </div>
-        <div class="project-links">
-            <a href="${project.url}" target="_blank">
-                <i class="fas fa-external-link-alt"></i> View on GitHub
-            </a>
-        </div>
-    `;
-    
-    return card;
-}
-
-// Projects Filter
-function initializeProjectsFilter() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const filter = this.getAttribute('data-filter');
-
-            // Update active button
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-
-            // Filter projects
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.animation = 'fadeIn 0.4s ease';
-                    }, 0);
-                } else {
-                    card.style.display = 'none';
-                }
+/* ── REVEAL ON SCROLL ───────────────────────────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // stagger siblings
+            const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+            siblings.forEach((el, i) => {
+                el.style.transitionDelay = (i * 0.1) + 's';
             });
-        });
+        }
     });
-}
+}, { threshold: 0.12 });
 
-// Form Handling
-function initializeFormHandling() {
-    const form = document.querySelector('.contact-form');
-    
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Simple form validation
-            const formData = new FormData(this);
-            console.log('Form submitted:', Object.fromEntries(formData));
-            
-            // Show success message
-            showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
-            
-            // Reset form
-            this.reset();
-        });
-    }
-}
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// Notification System
-function showNotification(message, type = 'info') {
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.textContent = message;
-    
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 1rem 2rem;
-        background: ${type === 'success' ? '#00d084' : '#0066cc'};
-        color: white;
-        border-radius: 5px;
-        z-index: 2000;
-        animation: slideIn 0.3s ease;
-    `;
-    
-    document.body.appendChild(notification);
-    
+/* ── CONTACT MODAL ──────────────────────────────────────── */
+const overlay = document.getElementById('modal-overlay');
+const form = document.getElementById('contact-form');
+const submitBtn = document.getElementById('modal-submit');
+
+function openModal() { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+document.getElementById('open-contact').addEventListener('click', openModal);
+document.getElementById('open-contact-hero').addEventListener('click', openModal);
+document.getElementById('open-contact-mobile').addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    openModal();
+});
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === overlay) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+form.addEventListener('submit', e => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
     setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
+        closeModal();
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        showToast('Message sent! I\'ll get back to you soon 👋');
+    }, 1200);
+});
+
+/* ── TOAST ──────────────────────────────────────────────── */
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
 }
 
-// Add CSS animations dynamically
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from {
-            transform: translateX(400px);
-            opacity: 0;
+/* ── SMOOTH HERO CTA SCROLL ─────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
         }
-        to {
-            transform: translateX(0);
-            opacity: 1;
+    });
+});
+
+/* ── GREEK BAR ENTRANCE ANIMATION ───────────────────────── */
+const greekObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.greek-bar div').forEach(bar => {
+                const w = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => { bar.style.width = w; }, 200);
+            });
         }
-    }
-    
-    @keyframes slideOut {
-        from {
-            transform: translateX(0);
-            opacity: 1;
-        }
-        to {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.proj-mockup-2').forEach(el => greekObserver.observe(el));
